@@ -35,11 +35,14 @@ fresh build via the same `prepare` hook.
 | Bundle size | [size-limit](https://github.com/ai/size-limit) | `pnpm size` |
 | Examples smoke | tsx | `pnpm examples` |
 
-Run the whole gate exactly as CI does:
+Run the main checks (lint, types, tests with coverage, build, exports, size):
 
 ```bash
 pnpm run ci
 ```
+
+CI also runs the file-name lint (`.ls-lint.yml`), `pnpm examples`, a consumer
+install check and the benchmarks; its required `pr-checks` job needs all of them.
 
 ## Layout
 
@@ -56,11 +59,12 @@ Two tsconfigs: `tsconfig.json` typechecks the whole repo (`noEmit`);
 
 `.github/workflows/ci.yml` runs on every push/PR to `main` across Node 20 and
 22: lint → typecheck → test+coverage → build → exports validation → size →
-examples, plus a benchmark smoke job. Coverage thresholds (80% lines/statements/
+examples, plus the consumer and benchmark jobs. Coverage thresholds (80% lines/statements/
 functions, 75% branches) are enforced.
 
-Publishing is manual via `.github/workflows/release.yml` (needs an `NPM_TOKEN`
-secret; supports a dry-run). It publishes with npm provenance.
+Publishing is manual via `.github/workflows/release.yml` (dry-run by default). It
+uses npm trusted publishing, so there is no token secret, and npm attaches
+provenance.
 
 ---
 
