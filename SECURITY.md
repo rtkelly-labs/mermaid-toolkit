@@ -14,7 +14,7 @@ We release patches and security fixes for the active version line:
 If you discover a security vulnerability within `@rtkelly-labs/mermaid-toolkit`, please do **not** report it via a public GitHub issue.
 
 Instead, please report vulnerabilities privately using GitHub's Private Vulnerability Reporting:
-1. Navigate to the [Security Advisories](https://github.com/rtkelly-labs/mermaid-toolkit/security/advisories/new) tab.
+1. Navigate to the [Security Advisories](https://github.com/umbound/mermaid-toolkit/security/advisories/new) tab.
 2. Submit a report describing the vulnerability, affected versions, and steps or code to reproduce.
 
 Alternatively, contact the maintainer directly at **security@rtkelly.com**.
