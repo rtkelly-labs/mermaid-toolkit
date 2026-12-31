@@ -19,6 +19,9 @@ describe('terminal display columns', () => {
     ['中\u200b', 2],
     ['a\u200b', 1],
     ['한글', 4],
+    ['กำ', 2],
+    ['ກຳ', 2],
+    ['각', 2],
     ['1️⃣', 2],
     ['┌→', 2],
     ['\u200bA', 1],
@@ -44,6 +47,17 @@ describe('terminal display columns', () => {
       asciiOnly: true,
     }).split('\n');
     expect(top).toBe('+---+日本語+---+     +---+');
+  });
+
+  it.each([
+    ['A[A] -->|retry| A', 'retry'],
+    ['A --> B\n B -->|back to start 🚀| A', 'back to start 🚀'],
+  ])('preserves a returning edge label in %s', (input, label) => {
+    const [top] = mermaidToAscii(`graph LR\n ${input}`, {
+      asciiOnly: true,
+    }).split('\n');
+    expect(top).toContain(label);
+    expect(top.startsWith('+---+')).toBe(true);
   });
 
   it('measures a zero-width label without allocating a visible column', () => {

@@ -196,7 +196,7 @@ export class Grid {
     if (span !== undefined) {
       width = Math.min(width, span);
       x += Math.floor((span - width) / 2);
-      if (cells[width] === '') width--;
+      while (cells[width] === '') width--;
     }
     for (let i = 0; i < width; i++) {
       this.set(x + i, y, cells[i], CellType.Text);
