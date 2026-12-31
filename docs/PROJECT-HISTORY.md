@@ -51,7 +51,7 @@ If all Mermaid-to-SVG parsing, layout, and rendering could be delegated entirely
 
 ## 3. The Radical Pruning (Pull Request #39)
 
-Rather than deleting the repository, a radical refactor was executed in PR #39 (`refactor: adopt pele for static svg rendering, add mdx plugins, and migrate to @rtkelly-labs`):
+Rather than deleting the repository, a radical refactor was executed in PR #39 (`refactor: adopt pele for static svg rendering, add mdx plugins, and migrate to @umbound`):
 
 ```
 - Deleted 2,365 lines of obsolete theme engine code and tests
@@ -59,7 +59,7 @@ Rather than deleting the repository, a radical refactor was executed in PR #39 (
 - Added `pele` as the foundational upstream compiler
 - Reduced core package bundle footprint to < 3.5 kB brotlied
 - Codified "Upstream First" policy in AGENTS.md
-- Migrated package scope to @rtkelly-labs
+- Migrated package scope to @umbound
 ```
 
 ### The Architectural Policies Put in Stone

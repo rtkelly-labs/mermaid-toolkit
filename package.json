@@ -90,11 +90,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/rtkelly-labs/mermaid-toolkit.git"
+    "url": "git+https://github.com/umbound/mermaid-toolkit.git"
   },
-  "homepage": "https://github.com/rtkelly-labs/mermaid-toolkit#readme",
+  "homepage": "https://github.com/umbound/mermaid-toolkit#readme",
   "bugs": {
-    "url": "https://github.com/rtkelly-labs/mermaid-toolkit/issues"
+    "url": "https://github.com/umbound/mermaid-toolkit/issues"
   },
   "publishConfig": {
     "access": "public",
