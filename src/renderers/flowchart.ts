@@ -13,53 +13,13 @@ export class FlowchartRenderer {
   render(diagram: FlowchartDiagram): string {
     this.grid.clear();
 
-    const nodeLabels = new Map<string, string>();
-    for (const node of diagram.nodes) {
-      nodeLabels.set(node.id, node.label);
+    this.layout.layoutNodes(diagram);
+    for (const { id, label } of diagram.nodes) {
+      const box = this.layout.getBox(id);
+      if (box) this.grid.drawBox(box.x, box.y, box.width, box.height, label);
     }
-
-    if (diagram.direction === 'LR' || diagram.direction === 'RL') {
-      this.layoutHorizontal(diagram, nodeLabels);
-    } else {
-      this.layoutVertical(diagram, nodeLabels);
-    }
-
     this.drawEdges(diagram);
-
     return this.grid.render();
-  }
-
-  private layoutHorizontal(
-    diagram: FlowchartDiagram,
-    nodeLabels: Map<string, string>,
-  ): void {
-    const nodeIds = diagram.nodes.map((n) => n.id);
-    this.layout.layoutHorizontal(nodeIds, nodeLabels);
-
-    for (const node of diagram.nodes) {
-      this.drawNode(node.id, node.label);
-    }
-  }
-
-  private layoutVertical(
-    diagram: FlowchartDiagram,
-    nodeLabels: Map<string, string>,
-  ): void {
-    const nodeIds = diagram.nodes.map((n) => n.id);
-    this.layout.layoutVertical(nodeIds, nodeLabels);
-
-    for (const node of diagram.nodes) {
-      this.drawNode(node.id, node.label);
-    }
-  }
-
-  private drawNode(nodeId: string, label: string): void {
-    const pos = this.layout.getNodePosition(nodeId);
-    const size = this.layout.getNodeSize(nodeId);
-
-    if (!pos || !size) return;
-
-    this.grid.drawBox(pos.x, pos.y, size.width, size.height, label);
   }
 
   private drawEdges(diagram: FlowchartDiagram): void {
@@ -102,10 +62,8 @@ export class FlowchartRenderer {
     this.grid.drawArrow(to.x, to.y, 'right');
 
     if (label) {
-      const labelX =
-        from.x + Math.floor((to.x - from.x) / 2) - Math.floor(label.length / 2);
-      const labelY = from.y - 1;
-      this.grid.drawText(labelX, labelY, label);
+      const left = Math.min(from.x, to.x) + 1;
+      this.grid.drawText(left, from.y - 1, label, Math.abs(to.x - from.x) - 1);
     }
   }
 
