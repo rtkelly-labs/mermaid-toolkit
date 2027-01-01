@@ -119,13 +119,13 @@ function renderHtmlTemplate(
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${title} | @rtkelly-labs/mermaid-toolkit</title>
+  <title>${title} | @umbound/mermaid-toolkit</title>
   <link rel="stylesheet" href="theme.css">
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>@rtkelly-labs/mermaid-toolkit</h1>
+      <h1>@umbound/mermaid-toolkit</h1>
       <nav>
         ${renderNav(currentFile)}
       </nav>
@@ -139,7 +139,7 @@ function renderHtmlTemplate(
 }
 
 /**
- * Builds the static HTML site using @rtkelly-labs/mermaid-toolkit.
+ * Builds the static HTML site using @umbound/mermaid-toolkit.
  */
 export function buildSite(options: BuildSiteOptions = {}): BuildManifest {
   const rootDir = path.resolve(__dirname, '..');

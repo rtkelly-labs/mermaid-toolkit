@@ -1,6 +1,6 @@
 # Foundational Fixtures Gallery
 
-This gallery compiles foundational Mermaid diagram types using `@rtkelly-labs/mermaid-toolkit` with static Pele SVG compilation and accessible ASCII fallbacks.
+This gallery compiles foundational Mermaid diagram types using `@umbound/mermaid-toolkit` with static Pele SVG compilation and accessible ASCII fallbacks.
 
 ## 1. Structural: C4 Architecture
 

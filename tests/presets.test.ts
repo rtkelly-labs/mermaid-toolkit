@@ -10,7 +10,7 @@ describe('Framework Presets (Issue #44)', () => {
     it('creates an Astro integration object with setup hook', () => {
       const integration = createAstroMermaidIntegration({ strategy: 'both' });
 
-      expect(integration.name).toBe('@rtkelly-labs/mermaid-toolkit');
+      expect(integration.name).toBe('@umbound/mermaid-toolkit');
       expect(integration.hooks).toHaveProperty('astro:config:setup');
 
       const updateConfig = vi.fn();
@@ -32,9 +32,7 @@ describe('Framework Presets (Issue #44)', () => {
       expect(plugin.remarkPlugins).toHaveLength(1);
 
       const config = plugin.config();
-      expect(config.optimizeDeps.include).toContain(
-        '@rtkelly-labs/mermaid-toolkit',
-      );
+      expect(config.optimizeDeps.include).toContain('@umbound/mermaid-toolkit');
     });
   });
 
