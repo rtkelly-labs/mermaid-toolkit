@@ -1,6 +1,6 @@
 # Design System Showcase
 
-Welcome to the `@rtkelly-labs/mermaid-toolkit` integration test site.
+Welcome to the `@umbound/mermaid-toolkit` integration test site.
 
 This site exercises static SVG compilation via Pele, native CSS variable theming, and accessible ASCII fallbacks.
 

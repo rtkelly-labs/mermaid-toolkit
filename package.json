@@ -1,5 +1,5 @@
 {
-  "name": "@rtkelly-labs/mermaid-toolkit",
+  "name": "@umbound/mermaid-toolkit",
   "version": "0.1.0-alpha.1",
   "description": "Lightweight MDX & static SVG renderer for Mermaid powered by Pele with ASCII art fallbacks",
   "type": "commonjs",

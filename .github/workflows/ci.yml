@@ -105,7 +105,7 @@ jobs:
         working-directory: /tmp/consumer
         run: |
           cat > esm.mjs <<'EOF'
-          import { mermaidToAscii, renderSvg } from '@rtkelly-labs/mermaid-toolkit';
+          import { mermaidToAscii, renderSvg } from '@umbound/mermaid-toolkit';
           const out = mermaidToAscii('graph LR\n A[Hi] --> B[There]');
           if (!out.includes('Hi') || !out.includes('There')) throw new Error('ESM render failed');
           const svgResult = renderSvg('graph LR\n A --> B');
@@ -118,7 +118,7 @@ jobs:
         working-directory: /tmp/consumer
         run: |
           cat > cjs.cjs <<'EOF'
-          const { mermaidToAscii, renderSvg } = require('@rtkelly-labs/mermaid-toolkit');
+          const { mermaidToAscii, renderSvg } = require('@umbound/mermaid-toolkit');
           const out = mermaidToAscii('graph LR\n A[Hi] --> B[There]', { asciiOnly: true });
           if (!out.includes('Hi')) throw new Error('CJS render failed');
           const svgResult = renderSvg('graph LR\n A --> B');

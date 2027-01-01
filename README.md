@@ -1,4 +1,4 @@
-# @rtkelly-labs/mermaid-toolkit
+# @umbound/mermaid-toolkit
 
 A lightweight, zero-runtime-overhead toolkit for Mermaid diagrams designed for modern blogs, design systems, and MDX pipelines.
 
@@ -8,7 +8,7 @@ Powered by [Pele](https://pele.run) (`obsidianmd/pele`) for lightning-fast build
 
 Traditional Mermaid.js rendering in MDX blogs requires shipping a heavy 2–3MB JavaScript runtime to the client browser, causing layout shifts (CLS) and awkward theming hooks.
 
-`@rtkelly-labs/mermaid-toolkit` trims away that runtime overhead:
+`@umbound/mermaid-toolkit` trims away that runtime overhead:
 - **Build-Time Static SVG** — Compiles Mermaid diagrams to raw SVG during static site generation with zero client-side JavaScript.
 - **Design System Native** — Styled with native CSS custom properties (`--pele-*`). Diagrams react instantly to dark mode and match your theme tokens without re-rendering JS.
 - **MDX & Remark/Rehype Plugins** — Drop-in plugins for Astro, Next.js, Contentlayer, and standard MDX bundlers.
@@ -32,9 +32,9 @@ Traditional Mermaid.js rendering in MDX blogs requires shipping a heavy 2–3MB 
 ## Installation
 
 ```bash
-pnpm add @rtkelly-labs/mermaid-toolkit@next
+pnpm add @umbound/mermaid-toolkit@next
 # or
-npm install @rtkelly-labs/mermaid-toolkit@next
+npm install @umbound/mermaid-toolkit@next
 ```
 
 ---
@@ -44,7 +44,7 @@ npm install @rtkelly-labs/mermaid-toolkit@next
 ### 1. Direct Static SVG Rendering
 
 ```typescript
-import { renderSvg } from "@rtkelly-labs/mermaid-toolkit";
+import { renderSvg } from "@umbound/mermaid-toolkit";
 
 const { svg, width, height } = renderSvg(`
 graph LR
@@ -62,7 +62,7 @@ Automatically transform ````mermaid ```` code fences in markdown into themeable 
 
 ```typescript
 // next.config.mjs, astro.config.mjs, or contentlayer.config.ts
-import { remarkMermaid } from "@rtkelly-labs/mermaid-toolkit";
+import { remarkMermaid } from "@umbound/mermaid-toolkit";
 
 export default {
   // ...
@@ -82,7 +82,7 @@ export default {
 ### 3. ASCII / Unicode Text Rendering
 
 ```typescript
-import { mermaidToAscii } from "@rtkelly-labs/mermaid-toolkit";
+import { mermaidToAscii } from "@umbound/mermaid-toolkit";
 
 const ascii = mermaidToAscii(`
 graph LR

@@ -1,14 +1,14 @@
 import { type RemarkMermaidOptions, remarkMermaid } from './mdx';
 
 /**
- * Astro integration helper for @rtkelly-labs/mermaid-toolkit.
+ * Astro integration helper for @umbound/mermaid-toolkit.
  * Injects remarkMermaid into Astro markdown configuration.
  */
 export function createAstroMermaidIntegration(
   options: RemarkMermaidOptions = {},
 ) {
   return {
-    name: '@rtkelly-labs/mermaid-toolkit',
+    name: '@umbound/mermaid-toolkit',
     hooks: {
       'astro:config:setup': ({
         updateConfig,
@@ -26,7 +26,7 @@ export function createAstroMermaidIntegration(
 }
 
 /**
- * Vite plugin helper for @rtkelly-labs/mermaid-toolkit.
+ * Vite plugin helper for @umbound/mermaid-toolkit.
  * Provides unified remark plugin configuration for Vite MDX pipelines.
  */
 export function createViteMermaidPlugin(options: RemarkMermaidOptions = {}) {
@@ -35,7 +35,7 @@ export function createViteMermaidPlugin(options: RemarkMermaidOptions = {}) {
     enforce: 'pre' as const,
     config: () => ({
       optimizeDeps: {
-        include: ['@rtkelly-labs/mermaid-toolkit'],
+        include: ['@umbound/mermaid-toolkit'],
       },
     }),
     remarkPlugins: [remarkMermaid(options)],

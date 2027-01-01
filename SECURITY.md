@@ -11,7 +11,7 @@ We release patches and security fixes for the active version line:
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability within `@rtkelly-labs/mermaid-toolkit`, please do **not** report it via a public GitHub issue.
+If you discover a security vulnerability within `@umbound/mermaid-toolkit`, please do **not** report it via a public GitHub issue.
 
 Instead, please report vulnerabilities privately using GitHub's Private Vulnerability Reporting:
 1. Navigate to the [Security Advisories](https://github.com/umbound/mermaid-toolkit/security/advisories/new) tab.
@@ -24,7 +24,7 @@ You can expect an initial response within 48 hours acknowledging receipt of your
 ## Security Architecture & Threat Surface
 
 ### 1. Parsing Untrusted Input & DoS Prevention
-`@rtkelly-labs/mermaid-toolkit` uses text-based parsing and token analysis to extract diagram topologies, labels, and metadata. When parsing diagrams supplied by untrusted end-users:
+`@umbound/mermaid-toolkit` uses text-based parsing and token analysis to extract diagram topologies, labels, and metadata. When parsing diagrams supplied by untrusted end-users:
 - Complex or maliciously crafted diagrams may lead to elevated CPU utilization or regular expression backtracking.
 - If processing user-provided diagrams in a server runtime or interactive API, ensure strict request timeouts, input size limits (e.g. diagrams < 50 KB), and sandboxed execution boundaries.
 - For production web applications, we strongly recommend pre-compiling diagrams at static build time (e.g. via Remark, Rehype, or Marked plugins).
