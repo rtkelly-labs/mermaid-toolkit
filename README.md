@@ -100,6 +100,8 @@ console.log(ascii);
 └───────┘     └─────────┘     └────────┘
 ```
 
+Label alignment uses terminal columns. Wide CJK characters and emoji occupy two columns, combining marks stay with their base, and ambiguous-width characters count as one. Horizontal gaps expand to fit edge labels.
+
 For plain ASCII (no Unicode box-drawing characters), pass `{ asciiOnly: true }`:
 ```
 +-------+     +---------+     +--------+

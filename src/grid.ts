@@ -7,7 +7,8 @@
  * - Intelligent junction merging for line intersections
  */
 
-import type { BoxChars } from './types';
+import { displayCells, displayWidth } from './display-width';
+import type { BoxChars, FlowchartDiagram } from './types';
 
 export interface GridCoordinate {
   x: number;
@@ -79,10 +80,10 @@ export class Grid {
   }
 
   /**
-   * Get character at coordinate (empty string if no cell)
+   * Empty cells are spaces. Wide graphemes already fill their continuation cell.
    */
   getChar(x: number, y: number): string {
-    return this.get(x, y)?.char || ' ';
+    return this.get(x, y)?.char ?? ' ';
   }
 
   /**
@@ -166,12 +167,7 @@ export class Grid {
       CellType.Box,
     );
 
-    // Label (centered)
-    const labelStartX = x + Math.floor((width - label.length) / 2);
-    const labelY = y + Math.floor(height / 2);
-    for (let i = 0; i < label.length; i++) {
-      this.set(labelStartX + i, labelY, label[i], CellType.Text);
-    }
+    this.drawText(x + 1, y + Math.floor(height / 2), label, width - 2);
   }
 
   /**
@@ -192,11 +188,18 @@ export class Grid {
   }
 
   /**
-   * Draw text at the given position
+   * Centre text within an optional span, clipping only between graphemes.
    */
-  drawText(x: number, y: number, text: string): void {
-    for (let i = 0; i < text.length; i++) {
-      this.set(x + i, y, text[i], CellType.Text);
+  drawText(x: number, y: number, text: string, span?: number): void {
+    const cells = displayCells(text);
+    let width = cells.length;
+    if (span !== undefined) {
+      width = Math.min(width, span);
+      x += Math.floor((span - width) / 2);
+      while (cells[width] === '') width--;
+    }
+    for (let i = 0; i < width; i++) {
+      this.set(x + i, y, cells[i], CellType.Text);
     }
   }
 
@@ -247,8 +250,10 @@ export class Grid {
  * Layout calculator for positioning nodes in a flowchart
  */
 export class FlowchartLayout {
-  private nodePositions: Map<string, GridCoordinate> = new Map();
-  private nodeSizes: Map<string, { width: number; height: number }> = new Map();
+  private boxes = new Map<
+    string,
+    GridCoordinate & { width: number; height: number }
+  >();
 
   constructor(
     private paddingX: number = 5,
@@ -260,52 +265,14 @@ export class FlowchartLayout {
    * Calculate the size of a node based on its label
    */
   calculateNodeSize(label: string): { width: number; height: number } {
-    const labelWidth = label.length;
+    const labelWidth = displayWidth(label);
     const width = labelWidth + this.borderPadding * 2 + 2; // +2 for borders
     const height = 3 + this.borderPadding * 2 - 2; // Minimum height for a box
     return { width, height };
   }
 
-  /**
-   * Set the position of a node
-   */
-  setNodePosition(nodeId: string, x: number, y: number): void {
-    this.nodePositions.set(nodeId, { x, y });
-  }
-
-  /**
-   * Get the position of a node
-   */
-  getNodePosition(nodeId: string): GridCoordinate | undefined {
-    return this.nodePositions.get(nodeId);
-  }
-
-  /**
-   * Set the size of a node
-   */
-  setNodeSize(nodeId: string, width: number, height: number): void {
-    this.nodeSizes.set(nodeId, { width, height });
-  }
-
-  /**
-   * Get the size of a node
-   */
-  getNodeSize(nodeId: string): { width: number; height: number } | undefined {
-    return this.nodeSizes.get(nodeId);
-  }
-
-  /**
-   * Calculate center point of a node
-   */
-  getNodeCenter(nodeId: string): GridCoordinate | undefined {
-    const pos = this.getNodePosition(nodeId);
-    const size = this.getNodeSize(nodeId);
-    if (!pos || !size) return undefined;
-
-    return {
-      x: pos.x + Math.floor(size.width / 2),
-      y: pos.y + Math.floor(size.height / 2),
-    };
+  getBox(nodeId: string) {
+    return this.boxes.get(nodeId);
   }
 
   /**
@@ -315,58 +282,48 @@ export class FlowchartLayout {
     nodeId: string,
     direction: 'top' | 'bottom' | 'left' | 'right',
   ): GridCoordinate | undefined {
-    const pos = this.getNodePosition(nodeId);
-    const size = this.getNodeSize(nodeId);
-    if (!pos || !size) return undefined;
+    const box = this.getBox(nodeId);
+    if (!box) return undefined;
 
-    const centerX = Math.floor(size.width / 2);
-    const centerY = Math.floor(size.height / 2);
+    const { x, y, width, height } = box;
+    const centerX = x + Math.floor(width / 2);
+    const centerY = y + Math.floor(height / 2);
 
     switch (direction) {
       case 'top':
-        return { x: pos.x + centerX, y: pos.y };
+        return { x: centerX, y };
       case 'bottom':
-        return { x: pos.x + centerX, y: pos.y + size.height - 1 };
+        return { x: centerX, y: y + height - 1 };
       case 'left':
-        return { x: pos.x, y: pos.y + centerY };
+        return { x, y: centerY };
       case 'right':
-        return { x: pos.x + size.width - 1, y: pos.y + centerY };
+        return { x: x + width - 1, y: centerY };
     }
   }
 
-  /**
-   * Simple horizontal layout (left to right)
-   */
-  layoutHorizontal(nodeIds: string[], nodeLabels: Map<string, string>): void {
-    let currentX = 0;
-    const baseY = 0;
-
-    for (const nodeId of nodeIds) {
-      const label = nodeLabels.get(nodeId) || nodeId;
-      const size = this.calculateNodeSize(label);
-
-      this.setNodePosition(nodeId, currentX, baseY);
-      this.setNodeSize(nodeId, size.width, size.height);
-
-      currentX += size.width + this.paddingX;
+  /** Reserve enough columns after each source for its widest edge label. */
+  layoutNodes({ direction, nodes, edges }: FlowchartDiagram): void {
+    this.boxes.clear();
+    const horizontal = direction === 'LR' || direction === 'RL';
+    const gaps = new Map<string, number>();
+    if (horizontal) {
+      for (const { from, label } of edges) {
+        if (label) {
+          gaps.set(
+            from,
+            Math.max(gaps.get(from) ?? this.paddingX, displayWidth(label)),
+          );
+        }
+      }
     }
-  }
 
-  /**
-   * Simple vertical layout (top to bottom)
-   */
-  layoutVertical(nodeIds: string[], nodeLabels: Map<string, string>): void {
-    let currentY = 0;
-    const baseX = 0;
-
-    for (const nodeId of nodeIds) {
-      const label = nodeLabels.get(nodeId) || nodeId;
-      const size = this.calculateNodeSize(label);
-
-      this.setNodePosition(nodeId, baseX, currentY);
-      this.setNodeSize(nodeId, size.width, size.height);
-
-      currentY += size.height + this.paddingY;
+    let x = 0;
+    let y = 0;
+    for (const { id, label } of nodes) {
+      const { width, height } = this.calculateNodeSize(label || id);
+      this.boxes.set(id, { x, y, width, height });
+      if (horizontal) x += width + (gaps.get(id) ?? this.paddingX);
+      else y += height + this.paddingY;
     }
   }
 }
